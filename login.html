@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ログイン - わくわく物理基礎</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+      background: linear-gradient(150deg, #4f46e5 0%, #7c3aed 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 24px;
+      padding: 44px 32px 36px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .login-icon {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      font-size: 0.88rem;
+      color: #888;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .input-lbl {
+      display: block;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7c3aed;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    #id-input {
+      width: 100%;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      color: #1e1b4b;
+      outline: none;
+      letter-spacing: 6px;
+      -moz-appearance: textfield;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    #id-input::-webkit-inner-spin-button,
+    #id-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    #id-input:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    .login-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.4);
+    }
+
+    .login-btn:active { transform: translateY(0); }
+
+    .error-msg {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #dc2626;
+      min-height: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="login-icon">⚡</div>
+    <h1 class="login-title">わくわく物理基礎</h1>
+    <p class="login-sub">学籍番号を入力して<br>ログインしよう！</p>
+
+    <label class="input-lbl" for="id-input">学籍番号</label>
+    <input type="number" id="id-input" inputmode="numeric" placeholder="1101" autofocus>
+    <button class="login-btn" id="login-btn">ログイン →</button>
+    <p class="error-msg" id="error-msg"></p>
+  </div>
+
+  <script>
+    function isValidId(id) {
+      const n = parseInt(id, 10);
+      if (isNaN(n) || String(n).length !== 4) return false;
+      const cls = Math.floor(n / 100);  // 11–16
+      const num = n % 100;              // 01–40
+      return cls >= 11 && cls <= 16 && num >= 1 && num <= 40;
+    }
+
+    function doLogin() {
+      const val = document.getElementById('id-input').value.trim();
+      const errEl = document.getElementById('error-msg');
+      if (!isValidId(val)) {
+        errEl.textContent = '正しい学籍番号を入力してください（1101〜1640）';
+        document.getElementById('id-input').select();
+        return;
+      }
+      errEl.textContent = '';
+      localStorage.setItem('wakuwaku_student', val);
+      location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('wakuwaku_student')) {
+        location.replace('index.html');
+        return;
+      }
+      document.getElementById('id-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') doLogin();
+      });
+      document.getElementById('login-btn').addEventListener('click', doLogin);
+    });
+  </script>
+
+</body>
+</html>

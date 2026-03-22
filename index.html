@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>わくわく物理基礎</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem('wakuwaku_student')) location.replace('login.html');
+  </script>
+
+  <div class="home">
+
+    <!-- ヒーローヘッダー -->
+    <header class="hero">
+      <div class="hero-icon">⚡</div>
+      <h1 class="hero-title">わくわく物理基礎</h1>
+      <p class="hero-sub">高校物理をたのしく学ぼう！</p>
+    </header>
+
+    <!-- 学生バー -->
+    <div class="student-bar">
+      <span class="student-bar-id">🎓 学籍番号: <strong id="student-id-display"></strong></span>
+      <div class="student-bar-links">
+        <a href="mypage.html" class="student-bar-link">🏅 マイページ</a>
+        <button class="student-bar-logout" id="logout-btn">ログアウト</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        const sid = localStorage.getItem('wakuwaku_student');
+        if (sid) document.getElementById('student-id-display').textContent = sid;
+        document.getElementById('logout-btn').addEventListener('click', function () {
+          localStorage.removeItem('wakuwaku_student');
+          location.href = 'login.html';
+        });
+      })();
+    </script>
+
+    <main>
+
+      <!-- ── 第1章: わくわく力学 ── -->
+      <section class="chapter">
+
+        <div class="chapter-header">
+          <div class="chapter-meta">
+            <span class="chapter-num">第1章</span>
+            <span class="chapter-badge">6ユニット</span>
+          </div>
+          <h2 class="chapter-title">⚙ わくわく力学</h2>
+        </div>
+
+        <div class="unit-list">
+
+          <a href="drill.html?unit=1-1" class="unit-card">
+            <div class="unit-number">1-1</div>
+            <div class="unit-body">
+              <div class="unit-name">速度と時間と変位</div>
+              <div class="unit-formula">v = x/t &nbsp;・&nbsp; x = vt</div>
+            </div>
+            <div class="unit-arrow">▶</div>
+          </a>
+
+          <a href="drill.html?unit=1-2" class="unit-card">
+            <div class="unit-number">1-2</div>
+            <div class="unit-body">
+              <div class="unit-name">等速直線運動</div>
+              <div class="unit-formula">x = vt</div>
+            </div>
+            <div class="unit-arrow">▶</div>
+          </a>
+
+          <a href="drill.html?unit=1-3" class="unit-card">
+            <div class="unit-number">1-3</div>
+            <div class="unit-body">
+              <div class="unit-name">等加速度運動</div>
+              <div class="unit-formula">v = v₀ + at &nbsp;・&nbsp; x = v₀t + ½at²</div>
+            </div>
+            <div class="unit-arrow">▶</div>
+          </a>
+
+          <a href="drill.html?unit=1-4" class="unit-card">
+            <div class="unit-number">1-4</div>
+            <div class="unit-body">
+              <div class="unit-name">自由落下</div>
+              <div class="unit-formula">v = gt</div>
+            </div>
+            <div class="unit-arrow">▶</div>
+          </a>
+
+          <a href="drill.html?unit=1-5" class="unit-card">
+            <div class="unit-number">1-5</div>
+            <div class="unit-body">
+              <div class="unit-name">鉛直投げおろし</div>
+              <div class="unit-formula">v = v₀ + gt</div>
+            </div>
+            <div class="unit-arrow">▶</div>
+          </a>
+
+          <a href="drill.html?unit=1-6" class="unit-card">
+            <div class="unit-number">1-6</div>
+            <div class="unit-body">
+              <div class="unit-name">鉛直投げ上げ</div>
+              <div class="unit-formula">v = v₀ − gt</div>
+            </div>
+            <div class="unit-arrow">▶</div>
+          </a>
+
+        </div><!-- /unit-list -->
+      </section><!-- /chapter -->
+
+      <!-- ── 今後追加予定 ── -->
+      <section class="chapter coming-soon">
+        <div class="chapter-header">
+          <div class="chapter-meta">
+            <span class="chapter-num">第2章</span>
+            <span class="chapter-badge coming">準備中</span>
+          </div>
+          <h2 class="chapter-title">🔋 わくわく電磁気</h2>
+        </div>
+        <p class="coming-text">近日公開予定！</p>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>わくわく物理基礎 &nbsp;|&nbsp; 高校物理ドリル</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
